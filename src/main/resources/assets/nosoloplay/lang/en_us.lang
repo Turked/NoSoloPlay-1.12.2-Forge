@@ -1,0 +1,26 @@
+nosoloplay.wait.title=Waiting for Players
+nosoloplay.wait.count=%s/%s Players Online
+nosoloplay.wait.message=Waiting for more players to join...
+nosoloplay.wait.solo=Play solo? %s remaining
+nosoloplay.wait.solo.short=Play Solo (%s left)
+nosoloplay.wait.exhausted=Daily solo-play time exhausted.
+nosoloplay.wait.unavailable=Solo-play time is currently unavailable.
+nosoloplay.solo.warning=Solo play ends in %s seconds.
+nosoloplay.wait.commands=This command is unavailable while you are waiting.
+nosoloplay.command.usage=/noSoloPlay <enable|disable> or /noSoloPlay limitedPlay <enable|disable|setTimer amount seconds/minutes/hours|refill target>
+nosoloplay.command.enforcement.enabled=NoSoloPlay enforcement enabled.
+nosoloplay.command.enforcement.disabled=NoSoloPlay enforcement disabled.
+nosoloplay.command.limited.enabled=Limited solo play enabled.
+nosoloplay.command.limited.disabled=Limited solo play disabled.
+nosoloplay.command.timer=Daily solo-play allowance set to %s seconds.
+nosoloplay.command.timer.failed=The daily solo-play maximum could not be saved.
+nosoloplay.command.refill.success=Refilled solo-play time for %s.
+nosoloplay.command.refill.failed=Could not refill solo-play time for %s.
+nosoloplay.command.refill.noPlayers=No players matched that target.
+nosoloplay.command.unit=Use seconds, minutes, or hours.
+
+nosoloplay.ui.hint=Drag the countdown   G toggles grid   Scale %s%%
+nosoloplay.ui.usage=Usage: /noSoloPlay ui [enable|disable|reset]
+nosoloplay.ui.enabled=Solo countdown enabled on this client.
+nosoloplay.ui.disabled=Solo countdown hidden on this client.
+nosoloplay.ui.reset=Solo countdown settings restored.

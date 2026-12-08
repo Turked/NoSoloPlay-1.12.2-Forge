@@ -1,0 +1,36 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# Minecraft runtime and local testing
+/eclipse/
+/run/
+/logs/
+/crash-reports/
+/screenshots/
+/dev_tools/
+/qa/
+*.log
+
+# Local credentials and machine settings
+.env
+.env.*
+/local.properties
+/gradle-local.properties
+*.jks
+*.pfx

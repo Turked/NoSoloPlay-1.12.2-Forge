@@ -1,0 +1,58 @@
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.util.zip.ZipFile
+import static java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING
+
+def modInfo = { File artifact ->
+    new ZipFile(artifact).withCloseable { zip ->
+        def metadata = zip.getEntry('mcmod.info')
+        if (metadata == null) {
+            throw new GradleException("Missing mod metadata in ${artifact}")
+        }
+        zip.getInputStream(metadata).withCloseable { stream ->
+            def info = new JsonSlurper().parse(stream)
+            if (!(info instanceof List) || info*.modid != ['nosoloplay']) {
+                throw new GradleException("Expected a NoSoloPlay JAR in ${artifact}")
+            }
+            info[0]
+        }
+    }
+}
+
+tasks.register('pushToModpack') {
+    group = 'deployment'
+    description = 'Build and install NoSoloPlay into the local RLCraft profile.'
+    dependsOn 'build', 'reobfJar'
+
+    doLast {
+        def profile = file(findProperty('modpackDir') ?:
+            new File(System.getProperty('user.home'), 'curseforge/minecraft/Instances/RLCraft'))
+        def mods = new File(profile, 'mods')
+        if (!mods.isDirectory()) {
+            throw new GradleException("Modpack mods folder not found at ${mods}")
+        }
+        def artifact = tasks.named('jar').get().archiveFile.get().asFile
+        def info = modInfo(artifact)
+        if (info.version != project.version || info.mcversion != '1.12.2') {
+            throw new GradleException("Unexpected NoSoloPlay release in ${artifact}")
+        }
+        def installed = mods.listFiles().findAll { it.name ==~ /(?i)NoSoloPlay(?:-.*)?\.jar/ }
+        if (installed.size() > 1) {
+            throw new GradleException("Multiple NoSoloPlay JARs in ${mods}: ${installed*.name}")
+        }
+        def target = installed ? installed[0] : new File(mods, 'NoSoloPlay.jar')
+        if (installed) {
+            modInfo(target)
+        }
+
+        def staged = Files.createTempFile(mods.toPath(), '.nosoloplay-', '.tmp')
+        try {
+            Files.copy(artifact.toPath(), staged, REPLACE_EXISTING)
+            Files.move(staged, target.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(staged)
+        }
+        logger.lifecycle("Installed NoSoloPlay ${project.version} at ${target}")
+    }
+}

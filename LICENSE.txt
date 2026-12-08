@@ -1,0 +1,7 @@
+NoSoloPlay
+
+Copyright © 2026 MechGaming. All rights reserved.
+
+This repository is source-available for viewing only. No permission is granted to copy, redistribute, modify, reupload, publish, or include this mod or its assets in modpacks or derivative projects without explicit written permission from MechGaming.
+
+This notice covers original NoSoloPlay code and content owned by MechGaming. It does not override applicable law, GitHub's platform terms, or the separate licenses of third-party materials. You may not misrepresent authorship. Unchanged third-party development-template notices are kept separately under docs/third-party/forge-mdk.
