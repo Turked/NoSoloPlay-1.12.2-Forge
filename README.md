@@ -2,11 +2,11 @@
 
 NoSoloPlay keeps players connected in a waiting queue until enough people are online. Set a minimum player count for your server and optionally give each player a daily solo-play allowance. The server enforces the queue and tracks each player's balance.
 
-NoSoloPlay 1.0 supports **Minecraft 1.12.2**, **Forge 14.23.5.2860**, and **Java 8**. It was tested with RLCraft 2.9.3 and plain Forge.
+NoSoloPlay 1.0.1 supports **Minecraft 1.12.2**, **Forge 14.23.5.2860**, and **Java 8**. The waiting queue is compatible with Simple Voice Chat 1.12.2-2.6.22 on dedicated Forge servers.
 
 ## Installation
 
-1. Install `NoSoloPlay-1.12.2-1.0.jar` in the `mods` folder on the server and on each client.
+1. Install `NoSoloPlay-1.0.1.jar` in the `mods` folder on the server and on each client.
 2. Start the server once to generate `config/nosoloplay.cfg`. For LAN games the host controls the settings.
 3. Set your minimum player count and choose whether to offer limited solo play. Private single-player games continue normally. LAN enforcement starts when the host opens the world to LAN.
 
@@ -29,7 +29,7 @@ Players in the queue count toward the minimum. Press your chat key (**T** by def
 | `interface.showSoloCountdown` | `true` | Allows clients to display the countdown. |
 | `interface.countdownWarningSeconds` | `60` | Sets a separate warning in chat. Use `0` to disable it. |
 
-Restart the server after editing the file. Back up the world's `nosoloplay` directory with the rest of the world. When upgrading from 0.1, start 1.0 with the existing allowance settings so it can convert saved usage to remaining time using the previous maximum.
+Restart the server after editing the file. Back up the world's `nosoloplay` directory with the rest of the world. When upgrading from 0.1, start the server with the existing allowance settings so it can convert saved usage to remaining time using the previous maximum.
 
 ## Operator commands
 
@@ -54,7 +54,9 @@ Preferences are saved in the client's `config/nosoloplay-client.cfg` and apply a
 
 ## Development and compatibility
 
-Use a Java 8 JDK and the Gradle wrapper. Run `gradlew.bat clean build` on Windows or `./gradlew clean build` elsewhere. IntelliJ's shared **runClient** configuration opens an isolated development client. **pushToModpack** builds and installs the JAR into the local CurseForge RLCraft profile or the profile specified with `-PmodpackDir=<path>`.
+Use a Java 8 JDK and the Gradle wrapper. Run `gradlew.bat clean build` on Windows or `./gradlew clean build` elsewhere. The build runs the packet-handling and allowance regression tests and writes the release JAR to `build/libs/`.
+
+IntelliJ's shared **runClient** configuration opens an isolated development client. **pushToModpack** builds and installs the JAR into the local CurseForge RLCraft profile or the profile specified with `-PmodpackDir=<path>`.
 
 Waiting freezes the player while the surrounding world keeps ticking. Recent combat can delay entry to the queue by up to ten seconds. Compatibility with other coremods and additional RLCraft add-ons depends on how they handle player ticks, interactions, and networking.
 

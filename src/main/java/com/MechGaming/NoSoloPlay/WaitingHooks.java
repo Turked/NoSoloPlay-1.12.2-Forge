@@ -3,7 +3,6 @@ package com.MechGaming.NoSoloPlay;
 import net.minecraft.entity.Entity;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.Packet;
-import com.MechGaming.NoSoloPlay.NoSoloPlay;
 import com.MechGaming.NoSoloPlay.server.ServerController;
 
 public final class WaitingHooks {

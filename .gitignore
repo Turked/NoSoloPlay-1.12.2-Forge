@@ -25,7 +25,18 @@ build
 /screenshots/
 /dev_tools/
 /qa/
+/test-runs/
+/verification/
 *.log
+*.log.gz
+*.hprof
+
+# Local agent instructions and working files
+/.agents/
+/.claude/
+/.codex/
+/AGENTS.md
+/CLAUDE.md
 
 # Local credentials and machine settings
 .env
@@ -33,4 +44,5 @@ build
 /local.properties
 /gradle-local.properties
 *.jks
+*.keystore
 *.pfx
