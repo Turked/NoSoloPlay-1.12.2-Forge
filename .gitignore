@@ -31,13 +31,6 @@ build
 *.log.gz
 *.hprof
 
-# Local agent instructions and working files
-/.agents/
-/.claude/
-/.codex/
-/AGENTS.md
-/CLAUDE.md
-
 # Local credentials and machine settings
 .env
 .env.*

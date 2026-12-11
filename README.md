@@ -2,7 +2,7 @@
 
 NoSoloPlay keeps players connected in a waiting queue until enough people are online. Set a minimum player count for your server and optionally give each player a daily solo-play allowance. The server enforces the queue and tracks each player's balance.
 
-NoSoloPlay 1.0.1 supports **Minecraft 1.12.2**, **Forge 14.23.5.2860**, and **Java 8**. The waiting queue is compatible with Simple Voice Chat 1.12.2-2.6.22 on dedicated Forge servers.
+NoSoloPlay 1.0.1 supports **Minecraft 1.12.2**, **Forge 14.23.5.2860**, and **Java 8**. This release improves compatibility with third-party voice chat mods while players are in the waiting queue on dedicated Forge servers.
 
 ## Installation
 
