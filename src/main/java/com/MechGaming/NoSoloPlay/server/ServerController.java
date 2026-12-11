@@ -77,7 +77,8 @@ public final class ServerController {
         }
         Session session = new Session(player.connection);
         sessions.put(player.connection, session);
-        player.connection.netManager.channel().pipeline().addBefore("fml:packet_handler", PACKET_GATE, session.gate);
+        // Forge handles its registered channels before the waiting gate sees vanilla play packets.
+        player.connection.netManager.channel().pipeline().addBefore("packet_handler", PACKET_GATE, session.gate);
         refresh();
     }
 
@@ -425,10 +426,8 @@ public final class ServerController {
         if (session == null || session.mode != WAIT) {
             return false;
         }
-        if (packet instanceof CPacketClientStatus) {
-            return !WaitingPackets.allowed(packet) || (connection.player.isEntityAlive() && !connection.player.queuedEndExit);
-        }
-        return !WaitingPackets.allowed(packet);
+        return WaitingPackets.blocks(packet) || (packet.getClass() == CPacketClientStatus.class
+            && connection.player.isEntityAlive() && !connection.player.queuedEndExit);
     }
 
     private static final class Session {

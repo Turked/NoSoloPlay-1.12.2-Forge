@@ -11,8 +11,8 @@ buildscript {
 apply plugin: 'net.minecraftforge.gradle'
 
 group = 'com.MechGaming.NoSoloPlay'
-version = '1.0'
-archivesBaseName = 'NoSoloPlay-1.12.2'
+version = '1.0.1'
+archivesBaseName = 'NoSoloPlay'
 
 sourceCompatibility = targetCompatibility = '1.8'
 
@@ -63,7 +63,13 @@ task allowanceTest(type: JavaExec) {
     args file("${buildDir}/tmp/allowanceTest").absolutePath
 }
 
-check.dependsOn allowanceTest
+task waitingPacketsTest(type: JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.MechGaming.NoSoloPlay.server.WaitingPacketsTest'
+}
+
+check.dependsOn allowanceTest, waitingPacketsTest
 
 
 

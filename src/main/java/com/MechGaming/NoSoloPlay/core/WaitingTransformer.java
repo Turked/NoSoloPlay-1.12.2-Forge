@@ -4,6 +4,7 @@ import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -92,7 +93,7 @@ public final class WaitingTransformer implements IClassTransformer, Opcodes {
             }
         }
         if (transformedName.equals("net.minecraft.network.NetHandlerPlayServer")) {
-            // Count packet handling as a separate requirement. Forge 2860 has more than 20 play handlers.
+            // Require the packet guards in addition to the teleport guard.
             if (packetChecks >= 20) {
                 patched++;
             }
@@ -119,6 +120,12 @@ public final class WaitingTransformer implements IClassTransformer, Opcodes {
     }
 
     private static boolean addPacketCheck(MethodNode method) {
+        Type[] arguments = Type.getArgumentTypes(method.desc);
+        if ((method.access & (ACC_PUBLIC | ACC_STATIC)) != ACC_PUBLIC || arguments.length != 1
+                || !arguments[0].getDescriptor().startsWith("Lnet/minecraft/network/play/client/CPacket")
+                || !Type.VOID_TYPE.equals(Type.getReturnType(method.desc))) {
+            return false;
+        }
         for (AbstractInsnNode insn : method.instructions.toArray()) {
             if (!(insn instanceof MethodInsnNode)) {
                 continue;

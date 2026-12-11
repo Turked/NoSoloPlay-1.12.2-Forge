@@ -16,7 +16,7 @@ import org.apache.logging.log4j.Logger;
     acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:forge@[14.23.5.2860,)")
 public final class NoSoloPlay {
     public static final String ID = "nosoloplay";
-    public static final String VERSION = "1.0";
+    public static final String VERSION = "1.0.1";
     public static final Logger LOG = LogManager.getLogger(ID);
 
     @SidedProxy(clientSide = "com.MechGaming.NoSoloPlay.client.ClientProxy", serverSide = "com.MechGaming.NoSoloPlay.CommonProxy")
